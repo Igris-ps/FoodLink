@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Registration | FoodLink</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    .hero-gradient {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 
+                  0 10px 10px -5px rgba(0,0,0,0.04);
+    }
+    .btn-green:hover {
+      background-color: #16a34a;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+
+<!-- Navigation -->
+<nav class="bg-white shadow-sm sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <div class="flex items-center">
+        <a href="index.html" class="flex items-center">
+          <i data-feather="heart" class="h-8 w-8 text-red-500"></i>
+          <span class="ml-2 text-xl font-bold text-gray-900">FoodLink</span>
+        </a>
+      </div>
+      <div class="hidden sm:flex sm:items-center space-x-8">
+        <a href="index.html" class="text-gray-500 hover:text-gray-700 px-3 py-2 text-sm font-medium">Home</a>
+        <a href="volunteer.html" class="text-green-600 px-3 py-2 text-sm font-medium border-b-2 border-green-500">Volunteer</a>
+        <a href="donate.html" class="text-gray-500 hover:text-gray-700 px-3 py-2 text-sm font-medium">Donate</a>
+        <a href="impact.html" class="text-gray-500 hover:text-gray-700 px-3 py-2 text-sm font-medium">Impact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero-gradient py-16">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-down">
+    <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl">Become a Volunteer</h1>
+    <p class="mt-4 text-lg text-gray-700">Join FoodLink as a volunteer and help deliver food to those in need.</p>
+  </div>
+</div>
+
+<!-- Volunteer Registration Form -->
+<div class="max-w-3xl mx-auto mt-12 bg-white p-8 rounded-lg shadow-lg" data-aos="fade-up">
+  <h2 class="text-2xl font-bold text-gray-900 mb-6">Volunteer Registration</h2>
+  <form id="volForm">
+    <div class="mb-4">
+      <label for="name" class="block font-medium">Full Name</label>
+      <input type="text" id="name" placeholder="Your Name" required 
+             class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+    </div>
+    <div class="mb-4">
+      <label for="email" class="block font-medium">Email</label>
+      <input type="email" id="email" placeholder="you@example.com" required 
+             class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+    </div>
+    <div class="mb-4">
+      <label for="phone" class="block font-medium">Phone Number</label>
+      <input type="tel" id="phone" placeholder="+91 9876543210" required 
+             class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+    </div>
+    <div class="mb-4">
+      <label for="location" class="block font-medium">Current Location</label>
+      <input type="text" id="location" placeholder="Enter or auto-detect location" required 
+             class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+      <button type="button" onclick="getLocation()" 
+              class="mt-2 px-4 py-2 bg-green-600 text-white rounded-md btn-green">Use My Location</button>
+    </div>
+    <button type="submit" 
+            class="px-6 py-3 bg-green-600 text-white rounded-md hover:bg-green-700">Register</button>
+  </form>
+</div>
+
+<!-- Available Food Section -->
+<div class="bg-green-50 py-16 mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl font-bold text-gray-900 mb-8" data-aos="fade-up">Available Food Near You</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Food Card -->
+      <div class="bg-white rounded-xl shadow-md p-6 card-hover transition-transform duration-300" data-aos="zoom-in">
+        <h3 class="text-xl font-semibold text-green-700">Vegetarian Meals</h3>
+        <p class="text-gray-600 mt-2">Quantity: 50 servings</p>
+        <p class="text-gray-600 mt-1">Pickup: Hyderabad, India</p>
+        <p class="text-gray-600 mt-1">Available Until: 2:00 PM</p>
+        <button class="mt-4 w-full py-2 rounded-md bg-green-600 text-white font-medium btn-green">Accept Pickup</button>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-md p-6 card-hover transition-transform duration-300" data-aos="zoom-in" data-aos-delay="150">
+        <h3 class="text-xl font-semibold text-green-700">Packaged Snacks</h3>
+        <p class="text-gray-600 mt-2">Quantity: 30 packs</p>
+        <p class="text-gray-600 mt-1">Pickup: Secunderabad, India</p>
+        <p class="text-gray-600 mt-1">Available Until: 4:00 PM</p>
+        <button class="mt-4 w-full py-2 rounded-md bg-green-600 text-white font-medium btn-green">Accept Pickup</button>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-md p-6 card-hover transition-transform duration-300" data-aos="zoom-in" data-aos-delay="300">
+        <h3 class="text-xl font-semibold text-green-700">Fresh Meals</h3>
+        <p class="text-gray-600 mt-2">Quantity: 40 servings</p>
+        <p class="text-gray-600 mt-1">Pickup: Gachibowli, India</p>
+        <p class="text-gray-600 mt-1">Available Until: 6:00 PM</p>
+        <button class="mt-4 w-full py-2 rounded-md bg-green-600 text-white font-medium btn-green">Accept Pickup</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-gray-800 mt-16">
+  <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-gray-300">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-sm font-semibold uppercase">About</h3>
+        <ul class="mt-4 space-y-4">
+          <li><a href="#" class="hover:text-white">Our Mission</a></li>
+          <li><a href="#" class="hover:text-white">Team</a></li>
+          <li><a href="#" class="hover:text-white">Partners</a></li>
+          <li><a href="#" class="hover:text-white">Impact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold uppercase">Get Involved</h3>
+        <ul class="mt-4 space-y-4">
+          <li><a href="volunteer.html" class="hover:text-white">Volunteer</a></li>
+          <li><a href="donate.html" class="hover:text-white">Donate Food</a></li>
+          <li><a href="#" class="hover:text-white">Partner With Us</a></li>
+          <li><a href="#" class="hover:text-white">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold uppercase">Resources</h3>
+        <ul class="mt-4 space-y-4">
+          <li><a href="#" class="hover:text-white">FAQ</a></li>
+          <li><a href="#" class="hover:text-white">Blog</a></li>
+          <li><a href="#" class="hover:text-white">Food Safety</a></li>
+          <li><a href="#" class="hover:text-white">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold uppercase">Connect</h3>
+        <ul class="mt-4 space-y-4">
+          <li><a href="#" class="hover:text-white">Contact Us</a></li>
+          <li><a href="#" class="hover:text-white">Support</a></li>
+          <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+      <div class="flex space-x-6">
+        <a href="#"><i data-feather="facebook" class="h-6 w-6 text-gray-400 hover:text-white"></i></a>
+        <a href="#"><i data-feather="instagram" class="h-6 w-6 text-gray-400 hover:text-white"></i></a>
+        <a href="#"><i data-feather="twitter" class="h-6 w-6 text-gray-400 hover:text-white"></i></a>
+        <a href="#"><i data-feather="linkedin" class="h-6 w-6 text-gray-400 hover:text-white"></i></a>
+      </div>
+      <p class="mt-8 md:mt-0">&copy; 2025 FoodLink. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function getLocation() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(position => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        document.getElementById('location').value = `Lat: ${lat}, Lon: ${lon}`;
+      });
+    } else {
+      alert("Geolocation is not supported by this browser.");
+    }
+  }
+
+  document.getElementById('volForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Volunteer registered successfully!');
+  });
+
+  AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+  feather.replace();
+</script>
+
+</body>
+</html>

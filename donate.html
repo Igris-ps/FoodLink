@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate Food | FoodLink</title>
+<link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+<style>
+  .donation-gradient {
+    background: linear-gradient(135deg, rgba(74,222,128,0.1) 0%, rgba(251,146,60,0.1) 100%);
+  }
+  .feature-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1),0 10px 10px -5px rgba(0,0,0,0.04);
+  }
+  .loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body class="font-sans antialiased text-gray-800 bg-gray-50">
+
+<!-- Navbar -->
+<nav class="bg-white shadow-sm sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-16">
+<div class="flex items-center">
+<div class="flex-shrink-0 flex items-center">
+<i data-feather="heart" class="text-green-500 h-6 w-6"></i>
+<span class="ml-2 text-xl font-bold text-gray-900">FoodLink</span>
+</div>
+</div>
+<div class="hidden md:flex md:items-center md:space-x-8">
+<a href="index.html" class="text-gray-900 inline-flex items-center px-1 pt-1 text-sm font-medium">Home</a>
+<a href="#how-it-works" class="text-gray-500 hover:text-gray-900 inline-flex items-center px-1 pt-1 text-sm font-medium">How It Works</a>
+<a href="#impact" class="text-gray-500 hover:text-gray-900 inline-flex items-center px-1 pt-1 text-sm font-medium">Impact</a>
+<a href="#about" class="text-gray-500 hover:text-gray-900 inline-flex items-center px-1 pt-1 text-sm font-medium">About</a>
+<a href="donate.html" class="ml-8 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700">
+Donate Food
+</a>
+</div>
+</div>
+</div>
+</nav>
+
+<!-- Hero Section -->
+<div class="donation-gradient pt-24 pb-20 min-h-screen">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12" data-aos="fade-up">
+<h1 class="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">Donate Your Surplus Food</h1>
+<p class="mt-4 text-xl text-gray-600">Help reduce food waste and feed those in need. Share your surplus food details and make a real impact.</p>
+</div>
+
+<!-- Donation Form -->
+<div class="bg-white shadow-lg rounded-xl p-8" data-aos="fade-up" data-aos-delay="100">
+<form class="space-y-8" id="donationForm">
+<!-- Food Information -->
+<h2 class="text-2xl font-semibold text-gray-900 mb-6 border-b pb-2">Food Information</h2>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+<div>
+<label for="food-type" class="block text-sm font-medium text-gray-700">Type of Food <span class="text-red-500">*</span></label>
+<select id="food-type" name="food-type" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-green-500 focus:border-green-500 sm:text-sm">
+<option value="">Select food type</option>
+<option>Prepared Meal</option>
+<option>Packaged Food</option>
+<option>Fresh Produce</option>
+<option>Bakery Items</option>
+<option>Dairy Products</option>
+<option>Other</option>
+</select>
+</div>
+<div>
+<label for="quantity" class="block text-sm font-medium text-gray-700">Quantity (servings) <span class="text-red-500">*</span></label>
+<input type="number" id="quantity" name="quantity" min="1" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-green-500 focus:border-green-500 sm:text-sm">
+</div>
+<div>
+<label for="best-before" class="block text-sm font-medium text-gray-700">Best Before <span class="text-red-500">*</span></label>
+<input type="datetime-local" id="best-before" name="best-before" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-green-500 focus:border-green-500 sm:text-sm">
+</div>
+<div>
+<label for="storage" class="block text-sm font-medium text-gray-700">Storage Requirements <span class="text-red-500">*</span></label>
+<select id="storage" name="storage" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-green-500 focus:border-green-500 sm:text-sm">
+<option value="">Select storage method</option>
+<option>Room Temperature</option>
+<option>Refrigerated</option>
+<option>Frozen</option>
+</select>
+</div>
+</div>
+
+<div class="mt-6">
+<label for="description" class="block text-sm font-medium text-gray-700">Description</label>
+<textarea id="description" name="description" rows="3" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-green-500 focus:border-green-500 sm:text-sm" placeholder="E.g. Vegetarian, contains nuts, etc."></textarea>
+</div>
+
+<!-- Photo Upload -->
+<div class="mt-6">
+<label class="block text-sm font-medium text-gray-700">Food Photo</label>
+<div class="mt-2 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+<div class="space-y-1 text-center">
+<svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+<path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
+<label for="file-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-green-600 hover:text-green-500">
+<span>Upload a photo</span>
+<input id="file-upload" name="file-upload" type="file" accept="image/*" class="sr-only">
+</label>
+<p class="text-xs text-gray-500">PNG, JPG up to 5MB</p>
+<img id="image-preview" class="hidden mt-4 mx-auto max-h-48 rounded" />
+<p id="file-error" class="text-xs text-red-500 hidden mt-2"></p>
+</div>
+</div>
+</div>
+
+<!-- Pickup Info -->
+<h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-6 border-b pb-2">Pickup Information</h2>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+  <div>
+    <label for="pickup-location" class="block text-sm font-medium text-gray-700">Pickup Location <span class="text-red-500">*</span></label>
+    <div class="flex gap-2">
+      <input type="text" id="pickup-location" name="pickup-location" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-green-500 focus:border-green-500 sm:text-sm" placeholder="Address or landmark">
+      <button type="button" id="get-location" class="inline-flex items-center px-3 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md text-sm">Use Current</button>
+    </div>
+  </div>
+  <div>
+    <label for="pickup-time" class="block text-sm font-medium text-gray-700">Available Pickup Time <span class="text-red-500">*</span></label>
+    <input type="datetime-local" id="pickup-time" name="pickup-time" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-green-500 focus:border-green-500 sm:text-sm">
+  </div>
+</div>
+
+<!-- Notification Info -->
+<div class="mt-6 p-4 bg-green-50 border-l-4 border-green-400 rounded shadow-sm">
+  <p class="text-sm text-green-900 font-medium">
+    After submitting your donation:
+  </p>
+  <ul class="mt-2 list-disc list-inside text-green-800 text-sm">
+    <li>Notifications are sent to volunteers within <strong>20 km</strong>.</li>
+    <li>If no one accepts within <strong>20 minutes</strong>, the notification radius expands to <strong>30 km</strong>.</li>
+    <li>Nearby <strong>NGOs and orphanages</strong> are also notified automatically.</li>
+  </ul>
+</div>
+
+<!-- Donor Info -->
+<h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-6 border-b pb-2">About You</h2>
+<div class="space-y-4">
+<div>
+<label class="block text-sm font-medium text-gray-700">I am a: <span class="text-red-500">*</span></label>
+<div class="mt-2 space-y-2">
+<div class="flex items-center">
+<input id="individual" name="donor-type" type="radio" value="individual" checked class="focus:ring-green-500 h-4 w-4 text-green-600 border-gray-300">
+<label for="individual" class="ml-3 block text-sm font-medium text-gray-700">Individual</label>
+</div>
+<div class="flex items-center">
+<input id="business" name="donor-type" type="radio" value="business" class="focus:ring-green-500 h-4 w-4 text-green-600 border-gray-300">
+<label for="business" class="ml-3 block text-sm font-medium text-gray-700">Business/Organization</label>
+</div>
+</div>
+</div>
+
+<div id="business-fields" class="hidden grid grid-cols-1 gap-6 sm:grid-cols-2">
+<div>
+<label for="business-name" class="block text-sm font-medium text-gray-700">Business Name <span class="text-red-500">*</span></label>
+<input type="text" id="business-name" name="business-name" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-green-500 focus:border-green-500 sm:text-sm">
+</div>
+<div>
+<label for="business-type" class="block text-sm font-medium text-gray-700">Business Type <span class="text-red-500">*</span></label>
+<select id="business-type" name="business-type" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm rounded-md">
+<option value="">Select business type</option>
+<option>Restaurant</option>
+<option>Hotel</option>
+<option>Catering Service</option>
+<option>Grocery Store</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+</div>
+
+<!-- Contact Info -->
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+  <div>
+    <label for="contact-name" class="block text-sm font-medium text-gray-700">Your Name <span class="text-red-500">*</span></label>
+    <input type="text" id="contact-name" name="contact-name" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-green-500 focus:border-green-500 sm:text-sm">
+  </div>
+  <div>
+    <label for="contact-phone" class="block text-sm font-medium text-gray-700">Phone Number <span class="text-red-500">*</span></label>
+    <input type="tel" id="contact-phone" name="contact-phone" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-green-500 focus:border-green-500 sm:text-sm">
+  </div>
+</div>
+
+<!-- Terms & Submit -->
+<div class="pt-6">
+<div class="flex items-start">
+<div class="flex items-center h-5">
+<input id="terms" name="terms" type="checkbox" required class="focus:ring-green-500 h-4 w-4 text-green-600 border-gray-300 rounded">
+</div>
+<div class="ml-3 text-sm">
+<label for="terms" class="font-medium text-gray-700">I agree to the <a href="#" class="text-green-600 hover:text-green-500">Food Safety Guidelines</a> and <a href="#" class="text-green-600 hover:text-green-500">Terms of Service</a> <span class="text-red-500">*</span></label>
+<p class="text-gray-500">I confirm that the food I'm donating is safe for consumption and properly stored.</p>
+</div>
+</div>
+</div>
+
+<div class="pt-6">
+<button type="submit" id="submit-button" class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+Submit Donation
+</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+
+<!-- Available Food Placeholder -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+<h2 class="text-2xl font-semibold text-gray-900 mb-6">Available Food Donations</h2>
+<div id="available-food" class="space-y-4">
+<!-- Donations will appear here after submission -->
+<p class="text-gray-500 text-center py-8" id="no-donations">No donations yet. Be the first to donate!</p>
+</div>
+</div>
+
+<!-- Notification Simulation Modal -->
+<div id="notification-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center hidden z-50">
+  <div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4">
+    <h3 class="text-lg font-medium text-gray-900 mb-2">Notification Status</h3>
+    <div class="mb-4">
+      <p id="notification-message" class="text-gray-600"></p>
+      <div class="w-full bg-gray-200 rounded-full h-2.5 mt-3">
+        <div id="progress-bar" class="bg-green-600 h-2.5 rounded-full" style="width: 0%"></div>
+      </div>
+      <p id="progress-text" class="text-xs text-gray-500 mt-1 text-right">0%</p>
+    </div>
+    <div class="flex justify-end">
+      <button id="close-notification" type="button" class="px-4 py-2 bg-green-600 text-white rounded-md text-sm">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-gray-800 mt-12">
+<div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8 text-gray-400 text-sm text-center">
+&copy; 2025 FoodLink. All rights reserved.
+</div>
+</footer>
+
+<script>
+AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+feather.replace();
+
+// Show/hide business fields
+document.querySelectorAll('input[name="donor-type"]').forEach((radio) => {
+    radio.addEventListener('change', function() {
+        const businessFields = document.getElementById('business-fields');
+        const businessName = document.getElementById('business-name');
+        const businessType = document.getElementById('business-type');
+        
+        if (this.value === 'business') {
+            businessFields.classList.remove('hidden');
+            businessName.setAttribute('required', '');
+            businessType.setAttribute('required', '');
+        } else {
+            businessFields.classList.add('hidden');
+            businessName.removeAttribute('required');
+            businessType.removeAttribute('required');
+        }
+    });
+});
+
+// Image preview with validation
+const fileInput = document.getElementById('file-upload');
+const fileError = document.getElementById('file-error');
+
+fileInput.addEventListener('change', function() {
+    const preview = document.getElementById('image-preview');
+    const file = this.files[0];
+    fileError.classList.add('hidden');
+    
+    if(file) {
+        // Validate file type
+        const validTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+        if (!validTypes.includes(file.type)) {
+            fileError.textContent = 'Please select a JPEG or PNG image.';
+            fileError.classList.remove('hidden');
+            this.value = '';
+            return;
+        }
+        
+        // Validate file size (5MB max)
+        if (file.size > 5 * 1024 * 1024) {
+            fileError.textContent = 'File size must be less than 5MB.';
+            fileError.classList.remove('hidden');
+            this.value = '';
+            return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = () => {
+            preview.src = reader.result;
+            preview.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+// Current location
+document.getElementById('get-location').addEventListener('click', function() {
+    if(navigator.geolocation) {
+        this.disabled = true;
+        this.textContent = 'Locating...';
+        
+        navigator.geolocation.getCurrentPosition(function(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            document.getElementById('pickup-location').value = `Lat: ${lat.toFixed(5)}, Lon: ${lon.toFixed(5)}`;
+            
+            const button = document.getElementById('get-location');
+            button.disabled = false;
+            button.textContent = 'Use Current';
+        }, function(err) {
+            alert('Unable to retrieve your location. Please enter it manually.');
+            
+            const button = document.getElementById('get-location');
+            button.disabled = false;
+            button.textContent = 'Use Current';
+        }, { timeout: 10000 });
+    } else {
+        alert('Geolocation not supported by your browser.');
+    }
+});
+
+// Simulate notification process
+function simulateNotifications() {
+  const modal = document.getElementById('notification-modal');
+  const message = document.getElementById('notification-message');
+  const progressBar = document.getElementById('progress-bar');
+  const progressText = document.getElementById('progress-text');
+  
+  modal.classList.remove('hidden');
+  message.textContent = 'Sending notifications to volunteers within 20 km...';
+  
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress += 2;
+    progressBar.style.width = `${progress}%`;
+    progressText.textContent = `${progress}%`;
+    
+    if (progress === 20) {
+      message.textContent = 'Notified 15 volunteers. Waiting for acceptance...';
+    } else if (progress === 40) {
+      message.textContent = 'No acceptance yet. Expanding to 30 km radius...';
+    } else if (progress === 60) {
+      message.textContent = 'Notifying additional volunteers and nearby NGOs...';
+    } else if (progress === 80) {
+      message.textContent = '2 NGOs and 8 more volunteers notified.';
+    } else if (progress === 100) {
+      clearInterval(interval);
+      message.textContent = 'Notifications completed! A volunteer will contact you soon.';
+    }
+  }, 100);
+}
+
+// Handle form submission
+document.getElementById('donationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Basic validation
+    const requiredFields = this.querySelectorAll('[required]');
+    let valid = true;
+    
+    requiredFields.forEach(field => {
+        if (!field.value) {
+            field.classList.add('border-red-500');
+            valid = false;
+        } else {
+            field.classList.remove('border-red-500');
+        }
+    });
+    
+    if (!valid) {
+        alert('Please fill in all required fields.');
+        return;
+    }
+    
+    // Show loading state
+    const submitButton = document.getElementById('submit-button');
+    const originalText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.innerHTML = '<span class="loading-spinner"></span> Processing...';
+    
+    // Simulate API call
+    setTimeout(() => {
+        const foodType = document.getElementById('food-type').value;
+        const quantity = document.getElementById('quantity').value;
+        const pickupLocation = document.getElementById('pickup-location').value;
+        const description = document.getElementById('description').value;
+        const previewSrc = document.getElementById('image-preview').src || 'https://via.placeholder.com/80x80?text=No+Image';
+        
+        // Add donation to Available Food
+        const availableFoodDiv = document.getElementById('available-food');
+        const noDonations = document.getElementById('no-donations');
+        
+        if (noDonations) {
+            noDonations.remove();
+        }
+        
+        const donationCard = document.createElement('div');
+        donationCard.className = 'bg-white p-4 rounded shadow flex items-center gap-4';
+        donationCard.innerHTML = `
+            <img src="${previewSrc}" class="w-20 h-20 object-cover rounded" />
+            <div>
+                <p class="font-semibold text-gray-900">${foodType} - ${quantity} servings</p>
+                <p class="text-gray-600 text-sm">${description || 'No description provided'}</p>
+                <p class="text-gray-500 text-xs">Pickup: ${pickupLocation}</p>
+                <p class="text-green-600 text-xs mt-1">Posted just now</p>
+            </div>
+        `;
+        availableFoodDiv.prepend(donationCard);
+        
+        // Reset button
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
+        
+        // Show notification simulation
+        simulateNotifications();
+        
+        // Reset form
+        this.reset();
+        document.getElementById('image-preview').classList.add('hidden');
+        document.getElementById('business-fields').classList.add('hidden');
+    }, 1500);
+});
+
+// Close notification modal
+document.getElementById('close-notification').addEventListener('click', function() {
+    document.getElementById('notification-modal').classList.add('hidden');
+});
+
+// Remove error styling when user starts typing
+document.querySelectorAll('input, select, textarea').forEach(input => {
+    input.addEventListener('input', function() {
+        this.classList.remove('border-red-500');
+    });
+});
+</script>
+</body>
+</html>
